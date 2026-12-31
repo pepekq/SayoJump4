@@ -1,0 +1,12 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"android": "2.2091",
+		"win": "2.2091"
+	},
+	"id": "user.sayo-jump-four",
+	"name": "Sayo Jump 4",
+	"version": "v1.0.0",
+	"developer": "User",
+	"description": "Binds key 4 to Player 1 Jump"
+}
