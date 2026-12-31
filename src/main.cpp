@@ -1,5 +1,4 @@
 #include <Geode/Geode.hpp>
-#include <Geode/loader/Input.hpp>
 
 using namespace geode::prelude;
 
