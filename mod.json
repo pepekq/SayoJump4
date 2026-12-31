@@ -1,16 +1,11 @@
-name: Build Geode Mod
-
-on:
-  push:
-  workflow_dispatch:
-
-jobs:
-  build:
-    name: Build Android Mod
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Build Geode Mod
-        uses: geode-sdk/build-geode-mod@main
-
+{
+	"geode": "6.1.0",
+	"gd": {
+		"android": "2.2091"
+	},
+	"id": "user.sayo-jump-four",
+	"name": "Sayo Jump 4",
+	"version": "v1.0.0",
+	"developer": "User",
+	"description": "Binds key 4 to Player 1 Jump"
+}
