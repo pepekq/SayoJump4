@@ -1,18 +1,18 @@
 #include <Geode/Geode.hpp>
-#include <Geode/modify/CCKeyboardDispatcher.hpp>
+#include <Geode/loader/Input.hpp>
 
 using namespace geode::prelude;
 
-class $modify(SayoKeyDispatcher, cocos2d::CCKeyboardDispatcher) {
-    bool dispatchKeyboardMSG(cocos2d::enumKeyCodes key, bool down, bool repeat, double timestamp) {
-        if (key == cocos2d::KEY_Four) {
-            if (!repeat) {
-                if (auto* gameLayer = GJBaseGameLayer::get()) {
-                    gameLayer->handleButton(down, 1, true);
-                }
-            }
-            return true;
+$execute {
+    KeyboardInputEvent(cocos2d::KEY_Four).listen([](KeyboardInputData& data) {
+        if (data.action == KeyboardInputData::Action::Repeat) {
+            return ListenerResult::Stop;
         }
-        return CCKeyboardDispatcher::dispatchKeyboardMSG(key, down, repeat, timestamp);
-    }
-};
+        if (auto* gameLayer = GJBaseGameLayer::get()) {
+            bool isDown = (data.action == KeyboardInputData::Action::Press);
+            gameLayer->handleButton(isDown, 1, true);
+            return ListenerResult::Stop;
+        }
+        return ListenerResult::Propagate;
+    }).leak();
+}
